@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapbook: Radioaktivität & Erneuerbare Energien</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --paper: #fffef9;
+    --paper2: #fff8f0;
+    --ink: #1a1208;
+    --ink2: #4a3f2f;
+    --accent1: #c94f1a; /* orange-red: Radioaktivität */
+    --accent2: #2d7a4f; /* grün: Erneuerbare */
+    --accent3: #1a5fa8; /* blau: Kernkraft */
+    --accent4: #8b3a8b; /* lila: Gefahren */
+    --accent5: #b07b1a; /* gold: Anwendungen */
+    --accent6: #c94f1a;
+    --accent7: #2d5a8b;
+    --fold: #e8e0d0;
+    --shadow: rgba(30,20,5,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201,79,26,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(45,122,79,0.06) 0%, transparent 50%);
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    margin: 1.2rem auto 0;
+    border-radius: 2px;
+  }
+  .subtitle-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    background: var(--fold);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+  h1 em { color: var(--accent1); font-style: italic; font-weight: 300; }
+  .header-note {
+    font-size: 0.85rem;
+    color: var(--ink2);
+    margin-top: 0.8rem;
+  }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem 4rem;
+  }
+
+  /* ─── FLAP CARD ─── */
+  .flap {
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 var(--fold), 6px 6px 0 rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    position: relative;
+  }
+  .flap:hover { box-shadow: 4px 4px 0 var(--fold), 8px 8px 0 rgba(0,0,0,0.1); }
+
+  /* corner fold */
+  .flap::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent var(--bg) transparent transparent;
+    z-index: 5;
+  }
+
+  .flap-header {
+    padding: 1.1rem 1.4rem 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    user-select: none;
+    position: relative;
+  }
+  .flap-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    font-family: serif;
+  }
+  .flap-title-group { flex: 1; }
+  .flap-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    margin-bottom: 2px;
+  }
+  .flap-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .flap-arrow {
+    font-size: 1rem;
+    color: var(--ink2);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    flex-shrink: 0;
+  }
+  .flap.open .flap-arrow { transform: rotate(180deg); }
+
+  /* Color accents */
+  .c1 .flap-header { border-left: 4px solid var(--accent1); }
+  .c2 .flap-header { border-left: 4px solid var(--accent2); }
+  .c3 .flap-header { border-left: 4px solid var(--accent3); }
+  .c4 .flap-header { border-left: 4px solid var(--accent4); }
+  .c5 .flap-header { border-left: 4px solid var(--accent5); }
+  .c6 .flap-header { border-left: 4px solid var(--accent6); }
+  .c7 .flap-header { border-left: 4px solid var(--accent7); }
+  .c8 .flap-header { border-left: 4px solid #3a7a8b; }
+
+  .c1 .flap-icon { background: rgba(201,79,26,0.12); color: var(--accent1); }
+  .c2 .flap-icon { background: rgba(45,122,79,0.12); color: var(--accent2); }
+  .c3 .flap-icon { background: rgba(26,95,168,0.12); color: var(--accent3); }
+  .c4 .flap-icon { background: rgba(139,58,139,0.12); color: var(--accent4); }
+  .c5 .flap-icon { background: rgba(176,123,26,0.12); color: var(--accent5); }
+  .c6 .flap-icon { background: rgba(201,79,26,0.12); color: var(--accent6); }
+  .c7 .flap-icon { background: rgba(45,90,139,0.12); color: var(--accent7); }
+  .c8 .flap-icon { background: rgba(58,122,139,0.12); color: #3a7a8b; }
+
+  /* ─── BODY ─── */
+  .flap-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flap.open .flap-body { max-height: 3000px; }
+
+  .flap-inner {
+    padding: 0 1.4rem 1.4rem;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    padding-top: 1rem;
+  }
+
+  /* ─── CONTENT ELEMENTS ─── */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    margin: 1rem 0 0.4rem;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  p, li { font-size: 0.85rem; line-height: 1.65; color: var(--ink2); }
+  ul { padding-left: 1.1rem; }
+  li { margin-bottom: 0.3rem; }
+
+  .highlight-box {
+    background: var(--fold);
+    border-radius: 2px;
+    padding: 0.7rem 0.9rem;
+    margin: 0.8rem 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink);
+    border-left: 3px solid currentColor;
+  }
+  .highlight-box strong { font-weight: 500; }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0.6rem 0;
+  }
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--fold);
+    color: var(--ink2);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── RADIATION DIAGRAM ─── */
+  .rad-diagram {
+    width: 100%;
+    overflow: hidden;
+    margin: 0.8rem 0;
+    border-radius: 2px;
+    background: #fff8f2;
+    border: 1px solid rgba(201,79,26,0.15);
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { margin: 0.6rem 0; }
+  .tl-item {
+    display: flex;
+    gap: 0.8rem;
+    padding-bottom: 0.8rem;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 28px;
+    width: 2px;
+    bottom: 0;
+    background: rgba(0,0,0,0.1);
+  }
+  .tl-dot {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--fold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--ink2);
+  }
+  .tl-content { flex: 1; padding-top: 5px; }
+  .tl-year { font-weight: 500; font-size: 0.75rem; color: var(--accent1); letter-spacing: 0.05em; }
+  .tl-text { font-size: 0.8rem; color: var(--ink2); line-height: 1.5; }
+
+  /* ─── RADIATION TYPES ─── */
+  .rad-types { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.6rem 0; }
+  .rad-type {
+    display: grid;
+    grid-template-columns: 32px 60px 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 2px;
+    background: var(--fold);
+    font-size: 0.78rem;
+  }
+  .rad-sym {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .rad-name { font-weight: 500; }
+  .rad-info { color: var(--ink2); line-height: 1.4; }
+
+  /* ─── SHIELDING VIZ ─── */
+  .shield-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    margin: 0.3rem 0;
+    font-size: 0.78rem;
+    background: var(--fold);
+    border-radius: 2px;
+  }
+  .shield-sym { font-weight: 700; width: 22px; text-align: center; font-size: 1rem; }
+  .shield-bar { flex: 1; height: 8px; border-radius: 2px; background: rgba(0,0,0,0.08); overflow: hidden; }
+  .shield-fill { height: 100%; border-radius: 2px; }
+  .shield-mat { color: var(--ink2); font-size: 0.72rem; }
+
+  /* ─── PROS / CONS ─── */
+  .pro-con { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.6rem 0; }
+  .pro-col, .con-col { border-radius: 2px; padding: 0.6rem; }
+  .pro-col { background: rgba(45,122,79,0.08); border-left: 3px solid var(--accent2); }
+  .con-col { background: rgba(201,79,26,0.08); border-left: 3px solid var(--accent1); }
+  .pro-con-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .pro-col .pro-con-title { color: var(--accent2); }
+  .con-col .pro-con-title { color: var(--accent1); }
+  .pro-con li { font-size: 0.75rem; margin-bottom: 0.2rem; list-style: none; padding-left: 1rem; position: relative; }
+  .pro-con li::before { content: '▸'; position: absolute; left: 0; }
+  .pro-col li::before { color: var(--accent2); }
+  .con-col li::before { color: var(--accent1); }
+
+  /* ─── ENERGY BARS ─── */
+  .energy-bars { margin: 0.6rem 0; }
+  .e-bar-row { margin-bottom: 0.5rem; }
+  .e-bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 3px; }
+  .e-bar-label span { color: var(--ink2); }
+  .e-bar-track { height: 10px; background: rgba(0,0,0,0.07); border-radius: 2px; overflow: hidden; }
+  .e-bar-fill { height: 100%; border-radius: 2px; transition: width 1s 0.3s; }
+
+  /* ─── DANGER LEVELS ─── */
+  .danger-scale { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.6rem 0; }
+  .danger-item { display: flex; align-items: center; gap: 0.6rem; }
+  .danger-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .danger-text { font-size: 0.78rem; color: var(--ink2); }
+
+  /* ─── SYMBOL SVG ─── */
+  .trefoil-wrap { text-align: center; padding: 0.5rem; }
+
+  /* ─── WIDE CARD (span 2) ─── */
+  @media (min-width: 650px) {
+    .wide { grid-column: span 2; }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.72rem;
+    color: var(--ink2);
+    opacity: 0.6;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── OPEN ALL BTN ─── */
+  .controls {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 0.5rem;
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    padding: 6px 16px;
+    border: 1.5px solid rgba(0,0,0,0.2);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--ink2);
+    letter-spacing: 0.05em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ctrl-btn:hover { background: var(--fold); color: var(--ink); }
+
+  /* ─── LEGEND BAR ─── */
+  .legend {
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+    padding: 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.72rem;
+    color: var(--ink2);
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle-tag">Digitales Lapbook · Physik &amp; Umwelt</div>
+  <h1>Radioaktivität &amp; <em>Erneuerbare</em><br>Energien</h1>
+  <p class="header-note">Klicke auf eine Klappe, um sie zu öffnen ↓</p>
+</header>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="toggleAll(true)">Alle öffnen</button>
+  <button class="ctrl-btn" onclick="toggleAll(false)">Alle schließen</button>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent1)"></div> Radioaktivität</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div> Erneuerbare Energien</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div> Kernkraft</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent4)"></div> Gefahren</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent5)"></div> Anwendungen</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent7)"></div> Chancen &amp; Risiken</div>
+</div>
+
+<div class="grid">
+
+  <!-- ═══ KLAPPE 1: Entdeckung ═══ -->
+  <div class="flap c1" id="f1">
+    <div class="flap-header" onclick="toggle('f1')">
+      <div class="flap-icon">⚗</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 01</div>
+        <div class="flap-title">Entdeckung der Radioaktivität</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="section-title">Historische Zeitlinie</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">1895</div>
+            <div class="tl-content">
+              <div class="tl-year">Wilhelm Conrad Röntgen</div>
+              <div class="tl-text">Entdeckt X-Strahlen (Röntgenstrahlen) zufällig beim Experimentieren mit Kathodenstrahlröhren. Nobelpreis 1901.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1896</div>
+            <div class="tl-content">
+              <div class="tl-year">Henri Becquerel</div>
+              <div class="tl-text">Entdeckt, dass Uransalze selbstständig Strahlung aussenden – ohne externe Energiequelle. Erste Beobachtung natürlicher Radioaktivität.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1898</div>
+            <div class="tl-content">
+              <div class="tl-year">Marie &amp; Pierre Curie</div>
+              <div class="tl-text">Entdecken Polonium und Radium. Marie Curie prägt den Begriff „Radioaktivität". Später zwei Nobelpreise (Physik 1903, Chemie 1911).</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1902</div>
+            <div class="tl-content">
+              <div class="tl-year">Ernest Rutherford</div>
+              <div class="tl-text">Unterscheidet Alpha- und Betastrahlung. Erklärt Radioaktivität als Atomzerfall. Beschreibt das Kernmodell (1911).</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1932</div>
+            <div class="tl-content">
+              <div class="tl-year">James Chadwick</div>
+              <div class="tl-text">Entdeckt das Neutron – damit wird der Atomkernaufbau vollständig verstanden.</div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box" style="color: var(--accent1);">
+          <strong>Was ist Radioaktivität?</strong><br>
+          Instabile Atomkerne zerfallen spontan und senden dabei ionisierende Strahlung aus. Dieser Prozess heißt radioaktiver Zerfall. Er läuft ohne äußere Einflüsse ab und ist nicht steuerbar.
+        </div>
+        <div class="section-title">Schlüsselbegriffe</div>
+        <div class="tag-row">
+          <span class="tag">Atomkern</span>
+          <span class="tag">Instabile Isotope</span>
+          <span class="tag">Radioaktiver Zerfall</span>
+          <span class="tag">Halbwertszeit</span>
+          <span class="tag">Ionisierende Strahlung</span>
+        </div>
+        <p style="margin-top:0.6rem; font-size:0.8rem;">Die <strong>Halbwertszeit</strong> gibt an, nach welcher Zeit die Hälfte der radioaktiven Atome zerfallen ist. Sie reicht von Millisekunden (z. B. Francium-215: 0,09 ms) bis Milliarden Jahre (Uran-238: 4,5 Mrd. Jahre).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 2: Strahlenarten ═══ -->
+  <div class="flap c1" id="f2">
+    <div class="flap-header" onclick="toggle('f2')">
+      <div class="flap-icon">☢</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 02</div>
+        <div class="flap-title">Strahlenarten &amp; Abschirmung</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+
+        <!-- SVG Trefoil Symbol -->
+        <div class="trefoil-wrap">
+          <svg viewBox="0 0 120 60" width="120" height="60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="30" r="28" fill="none" stroke="#c94f1a" stroke-width="1.5" opacity="0.2"/>
+            <!-- Alpha -->
+            <circle cx="60" cy="8" r="6" fill="#c94f1a"/>
+            <text x="60" y="11.5" text-anchor="middle" font-size="6" fill="white" font-weight="bold">α</text>
+            <!-- Beta -->
+            <circle cx="38" cy="45" r="6" fill="#8b3a8b"/>
+            <text x="38" y="48.5" text-anchor="middle" font-size="6" fill="white" font-weight="bold">β</text>
+            <!-- Gamma -->
+            <circle cx="82" cy="45" r="6" fill="#1a5fa8"/>
+            <text x="82" y="48.5" text-anchor="middle" font-size="6" fill="white" font-weight="bold">γ</text>
+            <circle cx="60" cy="30" r="5" fill="#c94f1a" opacity="0.3"/>
+          </svg>
+        </div>
+
+        <div class="section-title">Die drei Strahlenarten</div>
+        <div class="rad-types">
+          <div class="rad-type" style="background: rgba(201,79,26,0.08);">
+            <div class="rad-sym" style="color:var(--accent1);">α</div>
+            <div class="rad-name" style="color:var(--accent1);">Alpha</div>
+            <div class="rad-info">Heliumkerne (2p+2n). Sehr kurze Reichweite (~5 cm Luft). Durch ein Blatt Papier oder Haut gestoppt. Hohes ionisierendes Potential.</div>
+          </div>
+          <div class="rad-type" style="background: rgba(139,58,139,0.08);">
+            <div class="rad-sym" style="color:var(--accent4);">β</div>
+            <div class="rad-name" style="color:var(--accent4);">Beta</div>
+            <div class="rad-info">Elektronen (β⁻) oder Positronen (β⁺). Reichweite bis zu einigen Metern Luft. Wird durch Aluminium (cm-Bereich) gestoppt.</div>
+          </div>
+          <div class="rad-type" style="background: rgba(26,95,168,0.08);">
+            <div class="rad-sym" style="color:var(--accent3);">γ</div>
+            <div class="rad-name" style="color:var(--accent3);">Gamma</div>
+            <div class="rad-info">Energiereiche elektromagnetische Strahlung. Kaum Masse, große Reichweite. Benötigt dickes Blei oder Beton zur Abschirmung.</div>
+          </div>
+          <div class="rad-type" style="background: rgba(45,122,79,0.08);">
+            <div class="rad-sym" style="color:var(--accent2); font-size:0.9rem;">n</div>
+            <div class="rad-name" style="color:var(--accent2);">Neutronen</div>
+            <div class="rad-info">Keine Ladung, sehr durchdringend. Schwere Elemente (Wasser, Paraffin) zur Abschirmung nötig.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Abschirmung – Vergleich</div>
+
+        <!-- Shielding visualization -->
+        <div>
+          <div class="shield-row">
+            <span class="shield-sym" style="color:var(--accent1);">α</span>
+            <span style="font-size:0.75rem; width:60px; flex-shrink:0;">Papier</span>
+            <div class="shield-bar"><div class="shield-fill" style="width:100%; background:var(--accent1);"></div></div>
+            <span class="shield-mat">reicht aus</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-sym" style="color:var(--accent4);">β</span>
+            <span style="font-size:0.75rem; width:60px; flex-shrink:0;">Aluminium</span>
+            <div class="shield-bar"><div class="shield-fill" style="width:100%; background:var(--accent4);"></div></div>
+            <span class="shield-mat">3–5 mm</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-sym" style="color:var(--accent3);">γ</span>
+            <span style="font-size:0.75rem; width:60px; flex-shrink:0;">Blei</span>
+            <div class="shield-bar"><div class="shield-fill" style="width:100%; background:var(--accent3);"></div></div>
+            <span class="shield-mat">mehrere cm</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-sym" style="color:var(--accent2);">n</span>
+            <span style="font-size:0.75rem; width:60px; flex-shrink:0;">Beton/Wasser</span>
+            <div class="shield-bar"><div class="shield-fill" style="width:100%; background:var(--accent2);"></div></div>
+            <span class="shield-mat">> 1 m</span>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="color: var(--accent3);">
+          <strong>Natürliche Hintergrundstrahlung:</strong> Jeder Mensch ist täglich natürlicher Strahlung ausgesetzt – aus dem Boden (Radon), kosmischer Strahlung und Nahrung. Durchschnittlich ~2,1 mSv/Jahr in Deutschland.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 3: Gefahren ═══ -->
+  <div class="flap c4" id="f3">
+    <div class="flap-header" onclick="toggle('f3')">
+      <div class="flap-icon">⚠</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 03</div>
+        <div class="flap-title">Gefahren der Radioaktivität</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="section-title">Wirkung auf den Körper</div>
+        <p>Ionisierende Strahlung kann Moleküle, insbesondere die DNA, beschädigen. Zellen können nicht mehr korrekt funktionieren oder sich unkontrolliert teilen.</p>
+
+        <div class="danger-scale" style="margin-top:0.8rem;">
+          <div class="danger-item">
+            <div class="danger-dot" style="background:#f0c040;"></div>
+            <div class="danger-text"><strong>Bis 100 mSv:</strong> Keine messbaren Kurzzeitschäden. Leicht erhöhtes Krebsrisiko möglich.</div>
+          </div>
+          <div class="danger-item">
+            <div class="danger-dot" style="background:#e08030;"></div>
+            <div class="danger-text"><strong>100–1.000 mSv:</strong> Strahlenkrankheit möglich. Übelkeit, Erschöpfung, Haarausfall.</div>
+          </div>
+          <div class="danger-item">
+            <div class="danger-dot" style="background:#c94f1a;"></div>
+            <div class="danger-text"><strong>1.000–4.000 mSv:</strong> Schwere Strahlenkrankheit. Schäden an Knochenmark, Immunsystem.</div>
+          </div>
+          <div class="danger-item">
+            <div class="danger-dot" style="background:#8b0000;"></div>
+            <div class="danger-text"><strong>Über 6.000 mSv:</strong> Tödlich ohne sofortige medizinische Behandlung. Schäden an Organen.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Arten von Strahlenschäden</div>
+        <ul>
+          <li><strong>Somatische Schäden</strong> – treffen die bestrahlte Person selbst (z. B. Krebs, Organschäden)</li>
+          <li><strong>Genetische Schäden</strong> – Veränderungen der Erbinformation, die an Kinder weitergegeben werden können</li>
+          <li><strong>Strahlenbrand</strong> – lokale Gewebezerstörung bei hoher Strahlendosis</li>
+          <li><strong>Grauer Star</strong> – bei Bestrahlung der Augenlinse</li>
+        </ul>
+
+        <div class="section-title">Historische Katastrophen</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">1986</div>
+            <div class="tl-content">
+              <div class="tl-year">Tschernobyl, Ukraine</div>
+              <div class="tl-text">Reaktorexplosion im Block 4. Bis zu 600.000 Liquidatoren eingesetzt. Sperrzone von 30 km noch heute aktiv. ~350.000 Menschen evakuiert.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2011</div>
+            <div class="tl-content">
+              <div class="tl-year">Fukushima, Japan</div>
+              <div class="tl-text">Tsunami zerstört Kühlsystem. Kernschmelze in 3 Reaktoren. ~154.000 Menschen evakuiert. INES-Stufe 7 (höchste Stufe).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="color: var(--accent4);">
+          <strong>ALARA-Prinzip:</strong> „As Low As Reasonably Achievable" – Strahlenexposition soll so gering wie möglich gehalten werden. Grundprinzip des Strahlenschutzes weltweit.
+        </div>
+
+        <div class="section-title">Schutzmaßnahmen</div>
+        <div class="tag-row">
+          <span class="tag">Abstand halten</span>
+          <span class="tag">Aufenthaltszeit minimieren</span>
+          <span class="tag">Abschirmung nutzen</span>
+          <span class="tag">Schutzkleidung</span>
+          <span class="tag">Dosimeter tragen</span>
+          <span class="tag">Evakuierung</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 4: Anwendungen ═══ -->
+  <div class="flap c5" id="f4">
+    <div class="flap-header" onclick="toggle('f4')">
+      <div class="flap-icon">🔬</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 04</div>
+        <div class="flap-title">Nützliche Anwendungen</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+
+        <div class="section-title">Medizin</div>
+        <ul>
+          <li><strong>Strahlentherapie (Radiotherapie):</strong> Krebszellen werden mit gezielter Strahlung zerstört. Gammastrahlen oder Protonenstrahlen werden eingesetzt.</li>
+          <li><strong>Diagnostik – Szintigraphie:</strong> Radioaktive Tracer zeigen Stoffwechselvorgänge im Körper (z. B. Schilddrüse, Skelett).</li>
+          <li><strong>PET-Scan:</strong> Positronen-Emissions-Tomographie – bildgebende Methode mit radioaktiv markiertem Zucker zur Tumorsuche.</li>
+          <li><strong>Röntgen:</strong> Nutzung von X-Strahlen zur Knochendarstellung und Lungendiagnostik.</li>
+          <li><strong>Jod-131:</strong> Behandlung von Schilddrüsenkrebs und -überfunktion durch gezielten Einsatz radioaktiven Iods.</li>
+        </ul>
+
+        <div class="section-title">Wissenschaft &amp; Technik</div>
+        <ul>
+          <li><strong>Radiokarbondatierung (C-14):</strong> Bestimmung des Alters organischer Materialien bis zu ~50.000 Jahren.</li>
+          <li><strong>Smoke-Detektoren:</strong> Verwenden Americium-241 (Alphastrahler) zur Ionisierung von Luft – Rauch unterbricht den Strom.</li>
+          <li><strong>Satellitenantrieb (RTG):</strong> Radioisotopen-Thermogeneratoren versorgen Raumsonden (z. B. Voyager, New Horizons) mit Strom.</li>
+          <li><strong>Lebensmittelbestrahlung:</strong> Verlängert Haltbarkeit durch Abtöten von Mikroorganismen (z. B. Gewürze).</li>
+          <li><strong>Materialprüfung:</strong> Röntgen- und Gammastrahlung prüfen Schweißnähte und Metallstrukturen zerstörungsfrei.</li>
+        </ul>
+
+        <div class="highlight-box" style="color: var(--accent5);">
+          <strong>Nuklearmedizin rettet Leben:</strong> Jährlich werden weltweit über 40 Millionen Diagnosen und Behandlungen mit radioaktiven Substanzen durchgeführt. Radioaktivität ist eine unverzichtbare Säule moderner Medizin.
+        </div>
+
+        <div class="section-title">Energieerzeugung</div>
+        <p>Kernspaltung setzt enorme Mengen Wärme frei, die in Dampfturbinen zur Stromerzeugung genutzt wird – mehr dazu in Klappe 05.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 5: Kernkraft ═══ -->
+  <div class="flap c3 wide" id="f5">
+    <div class="flap-header" onclick="toggle('f5')">
+      <div class="flap-icon">⚛</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 05</div>
+        <div class="flap-title">Kernkraft – Wie funktioniert ein Atomkraftwerk?</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+
+        <!-- AKW Diagram SVG -->
+        <div style="margin: 0.5rem 0 1rem; overflow: hidden;">
+          <svg viewBox="0 0 500 160" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- Background -->
+            <rect width="500" height="160" fill="#f5f0e8" rx="4"/>
+
+            <!-- Reactor -->
+            <rect x="30" y="30" width="80" height="100" rx="4" fill="#e8d5c0" stroke="#c94f1a" stroke-width="1.5"/>
+            <text x="70" y="55" text-anchor="middle" font-size="8" fill="#c94f1a" font-weight="bold">REAKTOR</text>
+            <text x="70" y="68" text-anchor="middle" font-size="7" fill="#4a3f2f">Uran-235</text>
+            <!-- Core circles -->
+            <circle cx="70" cy="95" r="18" fill="rgba(201,79,26,0.2)" stroke="#c94f1a" stroke-width="1"/>
+            <circle cx="70" cy="95" r="10" fill="rgba(201,79,26,0.35)" stroke="#c94f1a" stroke-width="0.8"/>
+            <circle cx="70" cy="95" r="4" fill="#c94f1a"/>
+
+            <!-- Arrow reactor → steam generator -->
+            <line x1="112" y1="80" x2="148" y2="80" stroke="#1a5fa8" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="148,76 156,80 148,84" fill="#1a5fa8"/>
+            <text x="130" y="74" text-anchor="middle" font-size="6.5" fill="#1a5fa8">Wärme</text>
+
+            <!-- Steam Generator -->
+            <rect x="158" y="40" width="65" height="80" rx="4" fill="#dde8f5" stroke="#1a5fa8" stroke-width="1.5"/>
+            <text x="190" y="60" text-anchor="middle" font-size="7" fill="#1a5fa8" font-weight="bold">DAMPF-</text>
+            <text x="190" y="70" text-anchor="middle" font-size="7" fill="#1a5fa8" font-weight="bold">ERZEUGER</text>
+            <!-- Wavy lines -->
+            <path d="M170 90 Q175 85 180 90 Q185 95 190 90 Q195 85 200 90 Q205 95 210 90" stroke="#1a5fa8" stroke-width="1" fill="none"/>
+            <path d="M170 100 Q175 95 180 100 Q185 105 190 100 Q195 95 200 100 Q205 105 210 100" stroke="#1a5fa8" stroke-width="1" fill="none"/>
+
+            <!-- Arrow steam generator → turbine -->
+            <line x1="225" y1="80" x2="258" y2="80" stroke="#1a5fa8" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="258,76 266,80 258,84" fill="#1a5fa8"/>
+            <text x="241" y="74" text-anchor="middle" font-size="6.5" fill="#1a5fa8">Dampf</text>
+
+            <!-- Turbine -->
+            <rect x="268" y="50" width="60" height="60" rx="4" fill="#ddf0e5" stroke="#2d7a4f" stroke-width="1.5"/>
+            <text x="298" y="75" text-anchor="middle" font-size="7" fill="#2d7a4f" font-weight="bold">TURBINE</text>
+            <!-- Turbine blades -->
+            <circle cx="298" cy="95" r="10" fill="none" stroke="#2d7a4f" stroke-width="1"/>
+            <line x1="298" y1="85" x2="298" y2="105" stroke="#2d7a4f" stroke-width="1.5"/>
+            <line x1="288" y1="95" x2="308" y2="95" stroke="#2d7a4f" stroke-width="1.5"/>
+
+            <!-- Arrow turbine → generator -->
+            <line x1="330" y1="80" x2="358" y2="80" stroke="#2d7a4f" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="358,76 366,80 358,84" fill="#2d7a4f"/>
+
+            <!-- Generator -->
+            <rect x="368" y="50" width="60" height="60" rx="4" fill="#ddf0e5" stroke="#2d7a4f" stroke-width="1.5"/>
+            <text x="398" y="75" text-anchor="middle" font-size="7" fill="#2d7a4f" font-weight="bold">GENERATOR</text>
+            <text x="398" y="90" text-anchor="middle" font-size="9" fill="#2d7a4f">⚡</text>
+            <text x="398" y="102" text-anchor="middle" font-size="6.5" fill="#2d7a4f">Strom</text>
+
+            <!-- Kühlturm -->
+            <path d="M158 130 Q180 145 200 130 Q195 155 200 160 L158 160 Z" fill="#cde0f5" stroke="#1a5fa8" stroke-width="1" stroke-dasharray="2,1"/>
+            <text x="179" y="150" text-anchor="middle" font-size="6" fill="#1a5fa8">Kühlkreis</text>
+
+            <!-- Labels bottom -->
+            <text x="70" y="148" text-anchor="middle" font-size="6.5" fill="#4a3f2f">① Spaltung</text>
+            <text x="190" y="148" text-anchor="middle" font-size="6.5" fill="#4a3f2f">② Wärmetausch</text>
+            <text x="298" y="148" text-anchor="middle" font-size="6.5" fill="#4a3f2f">③ Rotation</text>
+            <text x="398" y="148" text-anchor="middle" font-size="6.5" fill="#4a3f2f">④ Strom</text>
+          </svg>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div>
+            <div class="section-title">Funktionsprinzip</div>
+            <ul>
+              <li>Uran-235 wird mit Neutronen beschossen → Kernspaltung</li>
+              <li>Freisetzt ~200 MeV Energie pro Spaltung als Wärme</li>
+              <li>Kettenreaktion wird durch Steuerstäbe (Bor/Cadmium) kontrolliert</li>
+              <li>Wasser/Dampf überträgt Wärme an Turbinen → Strom</li>
+            </ul>
+
+            <div class="section-title" style="margin-top:0.9rem;">Reaktortypen</div>
+            <ul>
+              <li><strong>Druckwasserreaktor (DWR)</strong> – Häufigster Typ in Deutschland</li>
+              <li><strong>Siedewasserreaktor (SWR)</strong> – Dampf direkt im Reaktor</li>
+              <li><strong>CANDU-Reaktor</strong> – Nutzung von Natururan</li>
+              <li><strong>Schnelle Brüter</strong> – Erzeugen mehr Brennstoff als sie verbrauchen</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-title">Fakten zur Kernkraft</div>
+            <div class="highlight-box" style="color: var(--accent3); margin-bottom:0.5rem;">
+              Ein Kilogramm Uran liefert so viel Energie wie <strong>3.000 Tonnen Kohle</strong>
+            </div>
+            <ul>
+              <li>~10 % des Weltstroms aus Kernkraft (2023)</li>
+              <li>Niedrige CO₂-Emissionen im Betrieb (~12 g CO₂/kWh)</li>
+              <li>Deutschland: Abschaltung letzter AKW April 2023</li>
+              <li>Frankreich: ~70 % Strommix aus Kernkraft</li>
+            </ul>
+
+            <div class="section-title" style="margin-top:0.9rem;">Probleme</div>
+            <ul>
+              <li>Atommüll: hochradioaktiv, >10.000 Jahre gefährlich</li>
+              <li>Endlager noch nicht gefunden (Deutschland)</li>
+              <li>Baukosten extrem hoch (Hinkley Point C: ~35 Mrd. €)</li>
+              <li>Katastrophenrisiko (Tschernobyl, Fukushima)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pro-con" style="margin-top:0.8rem;">
+          <div class="pro-col">
+            <div class="pro-con-title">Vorteile</div>
+            <ul>
+              <li>Grundlastfähig, 24/7 verfügbar</li>
+              <li>Wenig CO₂ im Betrieb</li>
+              <li>Hohe Energiedichte</li>
+              <li>Unabhängig von Wetter</li>
+            </ul>
+          </div>
+          <div class="con-col">
+            <div class="pro-con-title">Nachteile</div>
+            <ul>
+              <li>Atommüll jahrtausendelang gefährlich</li>
+              <li>Katastrophenrisiko</li>
+              <li>Hohe Bau- und Abrisskosten</li>
+              <li>Kein nachhaltiger Brennstoff</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 6: Erneuerbare Energien ═══ -->
+  <div class="flap c2 wide" id="f6">
+    <div class="flap-header" onclick="toggle('f6')">
+      <div class="flap-icon">🌍</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 06</div>
+        <div class="flap-title">Erneuerbare Energien</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+
+        <!-- Energy icons row -->
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; justify-content: center;">
+          <div style="text-align:center; padding: 0.8rem; background: rgba(45,122,79,0.08); border-radius:4px; min-width:90px;">
+            <div style="font-size:1.8rem;">☀️</div>
+            <div style="font-size:0.72rem; font-weight:500; color:var(--accent5); margin-top:4px;">Solar</div>
+          </div>
+          <div style="text-align:center; padding: 0.8rem; background: rgba(45,122,79,0.08); border-radius:4px; min-width:90px;">
+            <div style="font-size:1.8rem;">💨</div>
+            <div style="font-size:0.72rem; font-weight:500; color:var(--accent2); margin-top:4px;">Wind</div>
+          </div>
+          <div style="text-align:center; padding: 0.8rem; background: rgba(45,122,79,0.08); border-radius:4px; min-width:90px;">
+            <div style="font-size:1.8rem;">💧</div>
+            <div style="font-size:0.72rem; font-weight:500; color:var(--accent3); margin-top:4px;">Wasserkraft</div>
+          </div>
+          <div style="text-align:center; padding: 0.8rem; background: rgba(45,122,79,0.08); border-radius:4px; min-width:90px;">
+            <div style="font-size:1.8rem;">🌋</div>
+            <div style="font-size:0.72rem; font-weight:500; color:var(--accent1); margin-top:4px;">Geothermie</div>
+          </div>
+          <div style="text-align:center; padding: 0.8rem; background: rgba(45,122,79,0.08); border-radius:4px; min-width:90px;">
+            <div style="font-size:1.8rem;">🌿</div>
+            <div style="font-size:0.72rem; font-weight:500; color:var(--accent2); margin-top:4px;">Biomasse</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div>
+            <div class="section-title">Solarenergie</div>
+            <ul>
+              <li><strong>Photovoltaik:</strong> Siliziumzellen wandeln Licht direkt in Strom um (Photoeffekt)</li>
+              <li><strong>Solarthermie:</strong> Sonnenenergie erhitzt Wasser für Heizung/Warmwasser</li>
+              <li><strong>Solarthermische Kraftwerke:</strong> Spiegel bündeln Sonnenlicht → Dampf → Strom</li>
+              <li>Deutschland installiert ~2023 über 80 GW Kapazität</li>
+            </ul>
+
+            <div class="section-title" style="margin-top:0.9rem;">Windkraft</div>
+            <ul>
+              <li>Windräder wandeln kinetische Energie in Strom um</li>
+              <li><strong>Onshore</strong> – an Land (günstiger, weniger stark)</li>
+              <li><strong>Offshore</strong> – auf See (stärker und konstanter)</li>
+              <li>Größtes Windrad 2023: Vestas V236 – 236 m Rotordurchmesser, 15 MW</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-title">Wasserkraft</div>
+            <ul>
+              <li>Älteste erneuerbare Energie – seit Jahrtausenden genutzt</li>
+              <li>Laufwasser-, Speicher- und Pumpspeicherkraftwerke</li>
+              <li>~16 % des globalen Strombedarfs</li>
+              <li>Drei-Schluchten-Damm: größtes Kraftwerk der Welt (22,5 GW)</li>
+            </ul>
+
+            <div class="section-title" style="margin-top:0.9rem;">Geothermie &amp; Biomasse</div>
+            <ul>
+              <li><strong>Geothermie:</strong> Erdwärme aus dem Erdinnern (bes. Island, Neuseeland)</li>
+              <li><strong>Biomasse:</strong> Verbrennung organischer Stoffe (Holz, Biogas, Mais)</li>
+              <li>Biomasse ist umstritten: CO₂-neutral nur bei Nachhaltigkeit</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:0.9rem;">Anteil am deutschen Strommix 2023</div>
+        <div class="energy-bars">
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Wind (gesamt)</span><span>~36 %</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:36%; background:var(--accent2);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Solar</span><span>~12 %</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:12%; background:var(--accent5);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Biomasse</span><span>~9 %</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:9%; background:#5a8b3a;"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Wasserkraft</span><span>~4 %</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:4%; background:var(--accent3);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Kohle (konventionell)</span><span>~25 %</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:25%; background:#888;"></div></div>
+          </div>
+        </div>
+
+        <div class="pro-con">
+          <div class="pro-col">
+            <div class="pro-con-title">Vorteile</div>
+            <ul>
+              <li>Kein CO₂ im Betrieb</li>
+              <li>Unerschöpfliche Quellen</li>
+              <li>Sinkende Kosten (Solar ↓ 90 % seit 2010)</li>
+              <li>Dezentral einsetzbar</li>
+              <li>Energieunabhängigkeit</li>
+            </ul>
+          </div>
+          <div class="con-col">
+            <div class="pro-con-title">Herausforderungen</div>
+            <ul>
+              <li>Wetterabhängig (intermittierend)</li>
+              <li>Speicherproblematik</li>
+              <li>Flächenbedarf groß</li>
+              <li>Ausbau der Netze nötig</li>
+              <li>Rohstoffe für Batterien</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 7: Chancen & Risiken ═══ -->
+  <div class="flap c7 wide" id="f7">
+    <div class="flap-header" onclick="toggle('f7')">
+      <div class="flap-icon">💡</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 07</div>
+        <div class="flap-title">Chancen &amp; Risiken neuer Erfindungen</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <p>Jede neue Technologie bringt sowohl Chancen als auch Risiken mit sich. Die Geschichte der Radioaktivität zeigt das besonders deutlich: Dieselbe Entdeckung führte zur lebensrettenden Strahlentherapie <em>und</em> zur Atombombe.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+          <div>
+            <div class="section-title">Kernfusion – die Energie der Zukunft?</div>
+            <div class="highlight-box" style="color: var(--accent3);">
+              Kernfusion = Verschmelzung leichter Atomkerne (Wasserstoff → Helium). Kein Atommüll, keine Kettenreaktion, nahezu unbegrenzt Treibstoff (Deuterium aus Meerwasser).
+            </div>
+            <ul>
+              <li><strong>ITER</strong> (Frankreich): Größtes Fusionsexperiment weltweit, ~22 Mrd. € Projekt</li>
+              <li><strong>NIF</strong> (USA): 2022 erstmals mehr Energie gewonnen als eingesetzt</li>
+              <li>Noch nicht kommerziell nutzbar – aber Durchbrüche häufen sich</li>
+            </ul>
+
+            <div class="section-title" style="margin-top:0.9rem;">Wasserstoff als Energieträger</div>
+            <ul>
+              <li>Grüner Wasserstoff aus Elektrolyse (Solar/Wind) = CO₂-frei</li>
+              <li>Kann Energie speichern und transportieren</li>
+              <li>Brennstoffzellen für Fahrzeuge, Schiffe, Industrie</li>
+              <li>Herausforderung: Effizienz und Infrastruktur</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="section-title">Allgemeines Prinzip: Technik-Dilemma</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot" style="background: rgba(45,90,139,0.15); color: var(--accent7);">⊕</div>
+                <div class="tl-content">
+                  <div class="tl-year" style="color: var(--accent2);">Nutzen</div>
+                  <div class="tl-text">Medizin, Energie, Kommunikation, Effizienz, Lebensqualität</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot" style="background: rgba(201,79,26,0.15); color: var(--accent1);">⊖</div>
+                <div class="tl-content">
+                  <div class="tl-year" style="color: var(--accent1);">Risiko</div>
+                  <div class="tl-text">Missbrauch, Unfälle, Umweltschäden, soziale Ungleichheit</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot" style="background: rgba(176,123,26,0.15); color: var(--accent5);">⊙</div>
+                <div class="tl-content">
+                  <div class="tl-year" style="color: var(--accent5);">Lösung</div>
+                  <div class="tl-text">Ethische Forschung, internationale Kontrolle, Transparenz, Regulierung</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-title" style="margin-top:0.9rem;">Beispiele</div>
+            <ul>
+              <li><strong>Internet:</strong> Demokratisierung von Wissen ↔ Desinformation, Überwachung</li>
+              <li><strong>Gentechnik:</strong> Heilung von Krankheiten ↔ Designer-Babys, Monopolisierung</li>
+              <li><strong>KI:</strong> Medizin, Klimaforschung ↔ Jobverlust, Deepfakes, autonome Waffen</li>
+              <li><strong>Kernenergie:</strong> CO₂-armer Strom ↔ Atommüll, Proliferation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="color: var(--accent7); margin-top:0.8rem;">
+          <strong>Verantwortungsvoller Umgang:</strong> Wissenschaftliche Entdeckungen sind weder gut noch böse – die Gesellschaft entscheidet durch Gesetze, Ethik und internationale Abkommen, wie sie eingesetzt werden. Mündige Bürger:innen müssen diese Entscheidungen mitgestalten.
+        </div>
+
+        <div class="section-title">Folgenabschätzung – Was man vor dem Einsatz einer Technologie fragen sollte</div>
+        <div class="tag-row">
+          <span class="tag">Wer profitiert?</span>
+          <span class="tag">Wer trägt die Risiken?</span>
+          <span class="tag">Ist es reversibel?</span>
+          <span class="tag">Langzeitfolgen?</span>
+          <span class="tag">Alternativen vorhanden?</span>
+          <span class="tag">Demokratische Kontrolle?</span>
+          <span class="tag">Internationale Standards?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 8: Zusammenfassung ═══ -->
+  <div class="flap c8" id="f8">
+    <div class="flap-header" onclick="toggle('f8')">
+      <div class="flap-icon">📋</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 08</div>
+        <div class="flap-title">Zusammenfassung &amp; Merksätze</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="section-title">Die wichtigsten Merksätze</div>
+
+        <div class="highlight-box" style="color: var(--accent1);">
+          ☢ <strong>Radioaktivität</strong> ist der spontane Zerfall instabiler Atomkerne unter Aussendung von Alpha-, Beta- oder Gammastrahlung.
+        </div>
+        <div class="highlight-box" style="color: var(--accent3);">
+          ⚛ <strong>Kernkraft</strong> nutzt Kernspaltung von Uran-235 zur Wärmeerzeugung. Sie ist CO₂-arm, aber hinterlässt gefährlichen Atommüll.
+        </div>
+        <div class="highlight-box" style="color: var(--accent2);">
+          🌱 <strong>Erneuerbare Energien</strong> wie Solar, Wind und Wasserkraft sind unerschöpflich und klimafreundlich, aber wetterabhängig.
+        </div>
+        <div class="highlight-box" style="color: var(--accent7);">
+          💡 <strong>Neue Technologien</strong> bieten Chancen und Risiken zugleich. Verantwortungsvoller Umgang braucht Bildung, Ethik und Kontrolle.
+        </div>
+
+        <div class="section-title" style="margin-top:0.8rem;">Schlüsselwörter Radioaktivität</div>
+        <div class="tag-row">
+          <span class="tag">Atomkern</span><span class="tag">Zerfall</span><span class="tag">Halbwertszeit</span>
+          <span class="tag">Alpha β γ</span><span class="tag">Becquerel</span><span class="tag">Curie</span>
+          <span class="tag">mSv/Sievert</span><span class="tag">Abschirmung</span>
+        </div>
+
+        <div class="section-title">Schlüsselwörter Energie</div>
+        <div class="tag-row">
+          <span class="tag">Photovoltaik</span><span class="tag">Offshore</span><span class="tag">Kernspaltung</span>
+          <span class="tag">Kernfusion</span><span class="tag">Grundlast</span><span class="tag">Energiewende</span>
+          <span class="tag">Speicher</span><span class="tag">CO₂-neutral</span>
+        </div>
+
+        <div class="section-title" style="margin-top:0.8rem;">Vergleich auf einen Blick</div>
+        <table style="width:100%; font-size:0.75rem; border-collapse: collapse; margin-top:0.3rem;">
+          <thead>
+            <tr style="background: var(--fold);">
+              <th style="text-align:left; padding:5px 8px; font-weight:500;">Kriterium</th>
+              <th style="text-align:center; padding:5px 8px; font-weight:500; color:var(--accent3);">Kernkraft</th>
+              <th style="text-align:center; padding:5px 8px; font-weight:500; color:var(--accent2);">Erneuerbar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px dashed rgba(0,0,0,0.08);">
+              <td style="padding:4px 8px; color:var(--ink2);">CO₂-Emissionen</td>
+              <td style="text-align:center; padding:4px 8px;">🟢 Gering</td>
+              <td style="text-align:center; padding:4px 8px;">🟢 Sehr gering</td>
+            </tr>
+            <tr style="border-bottom:1px dashed rgba(0,0,0,0.08);">
+              <td style="padding:4px 8px; color:var(--ink2);">Verfügbarkeit</td>
+              <td style="text-align:center; padding:4px 8px;">🟢 24/7</td>
+              <td style="text-align:center; padding:4px 8px;">🟡 Wetterabhängig</td>
+            </tr>
+            <tr style="border-bottom:1px dashed rgba(0,0,0,0.08);">
+              <td style="padding:4px 8px; color:var(--ink2);">Abfall</td>
+              <td style="text-align:center; padding:4px 8px;">🔴 Atommüll</td>
+              <td style="text-align:center; padding:4px 8px;">🟡 Recycling</td>
+            </tr>
+            <tr style="border-bottom:1px dashed rgba(0,0,0,0.08);">
+              <td style="padding:4px 8px; color:var(--ink2);">Risiko</td>
+              <td style="text-align:center; padding:4px 8px;">🔴 Katastrophen</td>
+              <td style="text-align:center; padding:4px 8px;">🟢 Gering</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 8px; color:var(--ink2);">Kosten (Neubau)</td>
+              <td style="text-align:center; padding:4px 8px;">🔴 Sehr hoch</td>
+              <td style="text-align:center; padding:4px 8px;">🟢 Sinkend</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ KLAPPE 9: Strahlenschutz & Dosimetrie ═══ -->
+  <div class="flap c4" id="f9">
+    <div class="flap-header" onclick="toggle('f9')">
+      <div class="flap-icon">🛡</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 09</div>
+        <div class="flap-title">Strahlenschutz &amp; Dosimetrie</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="section-title">Messgrößen der Radioaktivität</div>
+        <div class="rad-types">
+          <div class="rad-type">
+            <div class="rad-sym" style="font-size:0.85rem; color:var(--accent1);">Bq</div>
+            <div class="rad-name">Becquerel</div>
+            <div class="rad-info">Einheit der Aktivität. 1 Bq = 1 Zerfall pro Sekunde. Sagt aus, wie viele Atome pro Sekunde zerfallen.</div>
+          </div>
+          <div class="rad-type">
+            <div class="rad-sym" style="font-size:0.85rem; color:var(--accent4);">Gy</div>
+            <div class="rad-name">Gray</div>
+            <div class="rad-info">Einheit der absorbierten Dosis. 1 Gy = 1 Joule Energie pro kg Gewebe. Gibt an, wie viel Energie der Körper aufnimmt.</div>
+          </div>
+          <div class="rad-type">
+            <div class="rad-sym" style="font-size:0.85rem; color:var(--accent3);">Sv</div>
+            <div class="rad-name">Sievert</div>
+            <div class="rad-info">Einheit der effektiven Dosis. Berücksichtigt biologische Wirkung. 1 Sv = 1 Gy × Strahlungswichtungsfaktor. Wichtig für Strahlenschutz.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Strahlungswichtungsfaktoren (w<sub>R</sub>)</div>
+        <div class="energy-bars">
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Gammastrahlung (γ)</span><span>1</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:5%; background:var(--accent3);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Betastrahlung (β)</span><span>1</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:5%; background:var(--accent4);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Neutronen (mittelenergetisch)</span><span>20</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:100%; background:var(--accent2);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Alphastrahlung (α)</span><span>20</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:100%; background:var(--accent1);"></div></div>
+          </div>
+        </div>
+        <p style="font-size:0.75rem; color:var(--ink2); margin-top:0.3rem;">Alpha ist intern (verschluckt/eingeatmet) 20× gefährlicher als Gamma – obwohl sie von Papier gestoppt wird!</p>
+
+        <div class="section-title">Grenzwerte in Deutschland</div>
+        <ul>
+          <li><strong>Bevölkerung:</strong> Max. 1 mSv/Jahr durch künstliche Quellen</li>
+          <li><strong>Strahlenarbeiter:</strong> Max. 20 mSv/Jahr im Durchschnitt</li>
+          <li><strong>Strahlenarbeiter (Notfall):</strong> bis 100 mSv einmalig toleriert</li>
+          <li><strong>Lebensmittel:</strong> z. B. Trinkwasser max. 0,1 Bq/l (Tritium: 100 Bq/l)</li>
+        </ul>
+
+        <div class="section-title">Dosimeter – Messung der Strahlung</div>
+        <ul>
+          <li><strong>Filmplakette:</strong> Schwärzt sich bei Strahlenexposition – älteste Methode</li>
+          <li><strong>Thermolumineszenzdosimeter (TLD):</strong> Speichert Energie, gibt sie beim Erhitzen als Licht ab</li>
+          <li><strong>Geiger-Müller-Zählrohr:</strong> Elektrisches Signal bei Ionisation – das klassische „Geigerzähler"-Klackern</li>
+          <li><strong>Elektronisches Dosimeter:</strong> Zeigt Echtzeit-Dosis an, Alarm bei Überschreitung</li>
+        </ul>
+
+        <div class="highlight-box" style="color:var(--accent4);">
+          <strong>3-A-Regel des Strahlenschutzes:</strong><br>
+          <strong>A</strong>bstand maximieren · <strong>A</strong>bschirmung nutzen · <strong>A</strong>ufenthaltsdauer minimieren
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 10: Atomwaffen ═══ -->
+  <div class="flap c4" id="f10">
+    <div class="flap-header" onclick="toggle('f10')">
+      <div class="flap-icon">☣</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 10</div>
+        <div class="flap-title">Atomwaffen – Missbrauch der Kernkraft</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="highlight-box" style="color:#8b0000;">
+          Die Entdeckung der Kernspaltung (Hahn &amp; Strassmann, 1938) führte nur 7 Jahre später zum Einsatz der ersten Atombombe. Ein mahnendes Beispiel für die Dual-Use-Problematik wissenschaftlicher Forschung.
+        </div>
+
+        <div class="section-title">Funktionsprinzip Atombombe</div>
+        <ul>
+          <li><strong>Spaltbombe (Fission):</strong> Unkontrollierte Kettenreaktion von U-235 oder Plutonium-239. Kritische Masse wird schlagartig zusammengepresst.</li>
+          <li><strong>Wasserstoffbombe (Fusion):</strong> Fusionsbombe – eine Spaltbombe zündet eine Fusionsreaktion (H-2 + H-3 → He-4). Tausendmal stärker als Spaltbomben.</li>
+        </ul>
+
+        <div class="section-title">Historische Fakten</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">1945</div>
+            <div class="tl-content">
+              <div class="tl-year">Hiroshima &amp; Nagasaki</div>
+              <div class="tl-text">Erste und bisher einzige militärische Nutzung. „Little Boy" (Uran, ~15 kt) und „Fat Man" (Plutonium, ~21 kt). Ca. 200.000 Todesopfer insgesamt.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1952</div>
+            <div class="tl-content">
+              <div class="tl-year">Erste Wasserstoffbombe (USA)</div>
+              <div class="tl-text">„Ivy Mike" – 10,4 Megatonnen TNT-Äquivalent. 700-fach stärker als Hiroshima-Bombe.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1961</div>
+            <div class="tl-content">
+              <div class="tl-year">Zar-Bombe (UdSSR)</div>
+              <div class="tl-text">Stärkste je gezündete Waffe: 50 Megatonnen. Druckwelle umrundete die Erde dreimal.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">1968</div>
+            <div class="tl-content">
+              <div class="tl-year">Atomwaffensperrvertrag (NPT)</div>
+              <div class="tl-text">191 Staaten verpflichten sich zur Nichtverbreitung. Nuklearstaaten: USA, Russland, China, UK, Frankreich (anerkannt), plus Indien, Pakistan, Nordkorea.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Folgen eines Atomwaffeneinsatzes</div>
+        <ul>
+          <li><strong>Thermischer Impuls:</strong> Temperaturen wie auf der Sonnenoberfläche im Epizentrum</li>
+          <li><strong>Druckwelle:</strong> Zerstört Gebäude im Umkreis von Kilometern</li>
+          <li><strong>Nuklearer Fallout:</strong> Radioaktiver Staub verseucht riesige Gebiete über Wochen</li>
+          <li><strong>Nuklearer Winter:</strong> Ruß blockiert Sonnenlicht weltweit → Ernteausfälle, Massensterben</li>
+          <li><strong>EMP:</strong> Elektromagnetischer Impuls zerstört Elektronik</li>
+        </ul>
+
+        <div class="pro-con">
+          <div class="pro-col">
+            <div class="pro-con-title">Abrüstungsbemühungen</div>
+            <ul>
+              <li>START-Verträge USA-Russland</li>
+              <li>UN-Atomwaffenverbotsvertrag (2021)</li>
+              <li>IAEA-Inspektionen</li>
+              <li>Test-Stopp-Vertrag (CTBT)</li>
+            </ul>
+          </div>
+          <div class="con-col">
+            <div class="pro-con-title">Aktuelle Risiken</div>
+            <ul>
+              <li>~12.500 Atomsprengköpfe weltweit (2023)</li>
+              <li>Proliferationsgefahr durch Nordkorea, Iran</li>
+              <li>Russland setzt Atomdrohungen ein</li>
+              <li>Cyberangriffe auf AKW möglich</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 11: Energiezukunft & Klimawandel ═══ -->
+  <div class="flap c2" id="f11">
+    <div class="flap-header" onclick="toggle('f11')">
+      <div class="flap-icon">🌡</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 11</div>
+        <div class="flap-title">Energiezukunft &amp; Klimawandel</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <div class="section-title">Warum brauchen wir eine Energiewende?</div>
+        <p>Der Klimawandel wird maßgeblich durch CO₂ und andere Treibhausgase aus fossilen Energieträgern verursacht. Um die Erderwärmung auf 1,5–2 °C zu begrenzen (Pariser Klimaabkommen, 2015), muss die Energieversorgung weltweit dekarbonisiert werden.</p>
+
+        <div class="section-title">CO₂-Vergleich der Energiequellen</div>
+        <div class="energy-bars" style="margin-top:0.5rem;">
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Braunkohle</span><span>820 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:100%; background:#555;"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Steinkohle</span><span>740 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:90%; background:#777;"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Erdgas</span><span>490 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:60%; background:#aaa;"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Photovoltaik</span><span>48 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:6%; background:var(--accent5);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Windkraft (Offshore)</span><span>12 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:2%; background:var(--accent2);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Kernkraft</span><span>12 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:2%; background:var(--accent3);"></div></div>
+          </div>
+          <div class="e-bar-row">
+            <div class="e-bar-label"><span>Wasserkraft</span><span>4 g CO₂/kWh</span></div>
+            <div class="e-bar-track"><div class="e-bar-fill" style="width:1%; background:var(--accent3); min-width:4px;"></div></div>
+          </div>
+        </div>
+
+        <div class="section-title">Speichertechnologien – das große Problem</div>
+        <ul>
+          <li><strong>Lithium-Ionen-Batterien:</strong> Schnelle Reaktion, teuer, endliche Rohstoffe (Lithium, Kobalt)</li>
+          <li><strong>Pumpspeicherkraftwerke:</strong> Günstig, bewährt, aber geografisch begrenzt (Berge nötig)</li>
+          <li><strong>Redox-Flow-Batterien:</strong> Skalierbar, langlebig, noch teuer</li>
+          <li><strong>Grüner Wasserstoff:</strong> Saisonale Speicherung möglich, geringe Effizienz (~30 %)</li>
+          <li><strong>Schwungmassenspeicher:</strong> Kinetische Energie, kurze Speicherdauer, sehr schnell</li>
+        </ul>
+
+        <div class="section-title">Deutschlands Energieziele</div>
+        <div class="tag-row">
+          <span class="tag">80 % Erneuerbar bis 2030</span>
+          <span class="tag">Klimaneutral bis 2045</span>
+          <span class="tag">Kohleausstieg bis 2038</span>
+          <span class="tag">AKW-Ausstieg 2023 ✓</span>
+          <span class="tag">Wasserstoffstrategie</span>
+        </div>
+
+        <div class="highlight-box" style="color:var(--accent2);">
+          <strong>1,5-Grad-Pfad:</strong> Um das Pariser Klimaziel zu erreichen, müssen die globalen Treibhausgasemissionen bis 2030 um 45 % sinken und bis 2050 Netto-Null erreichen. Erneuerbare Energien sind dabei der wichtigste Hebel.
+        </div>
+
+        <div class="section-title">Zukunftstechnologien im Überblick</div>
+        <ul>
+          <li><strong>Kernfusion (ITER, 2025–2035):</strong> Könnte saubere Grundlastenergie ohne Atommüll liefern</li>
+          <li><strong>Agri-Photovoltaik:</strong> Solarmodule über Feldern – doppelte Flächennutzung</li>
+          <li><strong>Floating Solar:</strong> Solaranlagen auf Wasseroberflächen (weniger Verdunstung)</li>
+          <li><strong>Tidal / Wellenenergie:</strong> Energie aus Gezeiten und Wellen – noch in Entwicklung</li>
+          <li><strong>Hochtemperaturreaktoren (SMR):</strong> Kleine modulare Reaktoren als mögliche Brückentechnologie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KLAPPE 12: Interaktives Quiz ═══ -->
+  <div class="flap c8 wide" id="f12">
+    <div class="flap-header" onclick="toggle('f12')">
+      <div class="flap-icon">✏</div>
+      <div class="flap-title-group">
+        <div class="flap-num">Klappe 12</div>
+        <div class="flap-title">Wissens-Quiz – Teste dich selbst!</div>
+      </div>
+      <div class="flap-arrow">▾</div>
+    </div>
+    <div class="flap-body">
+      <div class="flap-inner">
+        <p style="margin-bottom:0.8rem;">Beantworte alle Fragen und überprüfe dein Wissen über Radioaktivität und erneuerbare Energien.</p>
+        <div id="quiz-container"></div>
+        <div id="quiz-result" style="display:none; margin-top:1rem;"></div>
+        <button id="quiz-btn" onclick="submitQuiz()" style="margin-top:1rem; padding:8px 20px; background:var(--accent2); color:white; border:none; border-radius:2px; font-family:'DM Sans',sans-serif; font-size:0.82rem; cursor:pointer; letter-spacing:0.05em;">Auswerten</button>
+        <button onclick="resetQuiz()" style="margin-top:1rem; margin-left:0.5rem; padding:8px 20px; background:var(--fold); color:var(--ink); border:none; border-radius:2px; font-family:'DM Sans',sans-serif; font-size:0.82rem; cursor:pointer; letter-spacing:0.05em;">Neu starten</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Digitales Lapbook · Radioaktivität &amp; Erneuerbare Energien · 12 Klappen · Alle Angaben nach bestem Wissen</footer>
+
+<script>
+// ─── TOGGLE ───
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function toggleAll(open) {
+  document.querySelectorAll('.flap').forEach(f => {
+    if (open) f.classList.add('open');
+    else f.classList.remove('open');
+  });
+}
+
+// ─── QUIZ ───
+const questions = [
+  {
+    q: "Wer prägte den Begriff ‚Radioaktivität'?",
+    options: ["Henri Becquerel", "Marie Curie", "Ernest Rutherford", "Wilhelm Röntgen"],
+    correct: 1
+  },
+  {
+    q: "Welche Strahlung hat die geringste Reichweite?",
+    options: ["Gammastrahlung", "Betastrahlung", "Alphastrahlung", "Neutronenstrahlung"],
+    correct: 2
+  },
+  {
+    q: "Was gibt die Halbwertszeit an?",
+    options: [
+      "Die Zeit, bis ein Stoff vollständig zerfallen ist",
+      "Die Zeit, bis die Hälfte der radioaktiven Atome zerfallen ist",
+      "Die maximale Strahlenbelastung pro Jahr",
+      "Die Energie eines Alpha-Teilchens"
+    ],
+    correct: 1
+  },
+  {
+    q: "Welche Einheit misst die biologisch wirksame Strahlendosis?",
+    options: ["Becquerel (Bq)", "Gray (Gy)", "Sievert (Sv)", "Watt (W)"],
+    correct: 2
+  },
+  {
+    q: "Bei welchem Reaktorunfall kam es 2011 zur Kernschmelze?",
+    options: ["Three Mile Island", "Tschernobyl", "Fukushima", "Sellafield"],
+    correct: 2
+  },
+  {
+    q: "Welches Material schirmt Gammastrahlung am besten ab?",
+    options: ["Papier", "Aluminium", "Blei", "Holz"],
+    correct: 2
+  },
+  {
+    q: "Wie viel CO₂ emittiert Windkraft (Offshore) pro kWh im Betrieb?",
+    options: ["490 g", "48 g", "12 g", "820 g"],
+    correct: 2
+  },
+  {
+    q: "Was ist Kernfusion?",
+    options: [
+      "Spaltung schwerer Atomkerne",
+      "Verschmelzung leichter Atomkerne",
+      "Radioaktiver Zerfall von Uran",
+      "Verbrennung von Wasserstoff"
+    ],
+    correct: 1
+  },
+  {
+    q: "Welcher Anteil des deutschen Stroms kam 2023 aus Windkraft?",
+    options: ["~12 %", "~36 %", "~60 %", "~20 %"],
+    correct: 1
+  },
+  {
+    q: "Welches Prinzip beschreibt den Strahlenschutz am besten?",
+    options: [
+      "INES-Prinzip",
+      "ALARA-Prinzip",
+      "NPT-Prinzip",
+      "CTBT-Prinzip"
+    ],
+    correct: 1
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:1rem; padding:0.7rem; background:var(--fold); border-radius:2px;';
+    div.innerHTML = `
+      <div style="font-size:0.82rem; font-weight:500; color:var(--ink); margin-bottom:0.5rem;">${i+1}. ${q.q}</div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        ${q.options.map((opt, j) => `
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--ink2); cursor:pointer; padding:4px 6px; border-radius:2px; transition:background 0.1s;" id="lbl-${i}-${j}">
+            <input type="radio" name="q${i}" value="${j}" onchange="userAnswers[${i}]=${j}; styleLabel(${i},${j})" style="accent-color:var(--accent2);">
+            ${opt}
+          </label>
+        `).join('')}
+      </div>
+      <div id="feedback-${i}" style="font-size:0.75rem; margin-top:0.4rem; display:none;"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function styleLabel(qi, ji) {
+  for(let j=0; j<4; j++) {
+    const lbl = document.getElementById(`lbl-${qi}-${j}`);
+    if(lbl) lbl.style.background = j===ji ? 'rgba(45,122,79,0.12)' : '';
+  }
+}
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const fb = document.getElementById(`feedback-${i}`);
+    const ans = userAnswers[i];
+    if(ans === null) {
+      fb.style.display = 'block';
+      fb.style.color = '#888';
+      fb.textContent = '⚠ Nicht beantwortet';
+      return;
+    }
+    fb.style.display = 'block';
+    if(ans === q.correct) {
+      score++;
+      fb.style.color = 'var(--accent2)';
+      fb.textContent = '✓ Richtig!';
+      document.getElementById(`lbl-${i}-${ans}`).style.background = 'rgba(45,122,79,0.2)';
+    } else {
+      fb.style.color = 'var(--accent1)';
+      fb.textContent = `✗ Falsch. Richtig: „${q.options[q.correct]}"`;
+      document.getElementById(`lbl-${i}-${ans}`).style.background = 'rgba(201,79,26,0.15)';
+      document.getElementById(`lbl-${i}-${q.correct}`).style.background = 'rgba(45,122,79,0.2)';
+    }
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.disabled = true);
+  });
+
+  const result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  const pct = Math.round((score/questions.length)*100);
+  let msg = pct >= 90 ? '🏆 Ausgezeichnet! Du bist ein Experte!' :
+            pct >= 70 ? '🎯 Sehr gut! Du hast gut aufgepasst.' :
+            pct >= 50 ? '📚 Gut! Nochmal die Klappen lesen lohnt sich.' :
+                        '💪 Weitermachen! Lies die Klappen nochmal durch.';
+  result.style.cssText = `display:block; padding:0.8rem 1rem; border-radius:2px; background:${pct>=70?'rgba(45,122,79,0.1)':'rgba(201,79,26,0.1)'}; border-left:3px solid ${pct>=70?'var(--accent2)':'var(--accent1)'}; font-size:0.85rem;`;
+  result.innerHTML = `<strong>${score}/${questions.length} Punkte (${pct} %)</strong><br>${msg}`;
+  document.getElementById('quiz-btn').style.display = 'none';
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-btn').style.display = 'inline-block';
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function toggleAll(open) {
+  document.querySelectorAll('.flap').forEach(f => {
+    if (open) f.classList.add('open');
+    else f.classList.remove('open');
+  });
+}
+</script>
+</body>
+</html>
